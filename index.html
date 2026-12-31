@@ -13,13 +13,14 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2345cf82' d='M0 0h22v32H0z'/%3E%3Cpath fill='%23ffa6cf' d='M22 0h10v32H22z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Borel&family=JetBrains+Mono:wght@600&display=swap">
 <style>
   :root {
     --friday: #45cf82;      /* a passing build */
     --friday-ink: #06291a;
     --saturday: #ffa6cf;    /* pajamas */
     --saturday-ink: #4b0b2c;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
     --pad: clamp(1.25rem, 4vw, 3.5rem);
     --gap: 2.5rem;
     --saturday-width: clamp(5rem, 22vw, 20rem);
@@ -55,10 +56,11 @@
   }
 
   h1 {
-    font-size: clamp(1.375rem, 2.6vw, 2.25rem);
-    font-weight: 700;
+    font-family: var(--mono);
+    font-size: clamp(1.375rem, 2.4vw, 2rem);
+    font-weight: 600;
     line-height: 1.15;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
   }
 
   .ships {
@@ -77,7 +79,8 @@
     gap: 0.5rem 2rem;
     padding: 0;
     list-style: none;
-    font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+    font-family: var(--mono);
+    font-size: clamp(1rem, 1.4vw, 1.25rem);
     font-weight: 600;
   }
   a {
@@ -101,10 +104,11 @@
   .sleeps {
     writing-mode: vertical-rl;
     white-space: nowrap;
-    font-size: min(12vw, 9svh);
-    font-weight: 300;
+    font-family: Borel, cursive;
+    font-size: min(10vw, 8svh);
+    font-weight: 400;
     line-height: 1;
-    letter-spacing: -0.015em;
+    transform: translateX(-0.22em);   /* Borel's tall loops sit off-center */
   }
 
   @media (max-width: 600px) { .ships { font-size: min(18.5vw, var(--fit)); } }
