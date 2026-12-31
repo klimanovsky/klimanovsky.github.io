@@ -22,6 +22,7 @@
     --saturday-ink: #b4c1f0;
     --pad: clamp(1.25rem, 4vw, 3.5rem);
     --gap: 2.5rem;
+    --saturday-width: clamp(5rem, 22vw, 20rem);
     /* Tallest slogan line that still leaves room for the name, links and gaps:
        three lines at 0.88 line-height = 2.64em. Keeps the page free of scrolling. */
     --fit: calc((100svh - 2 * var(--pad) - 2 * var(--gap) - 6rem) / 2.64);
@@ -29,12 +30,18 @@
 
   * { box-sizing: border-box; margin: 0; }
 
+  /* Both colors belong to the page canvas, so the split always reaches the
+     bottom edge, even if the browser shows more than one viewport height. */
+  html {
+    background: linear-gradient(to left, var(--saturday) var(--saturday-width), var(--friday) 0);
+    overscroll-behavior: none;
+  }
+
   body {
     min-height: 100vh;
     min-height: 100svh;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(5rem, 22vw, 20rem);
-    background: var(--friday);
+    grid-template-columns: minmax(0, 1fr) var(--saturday-width);
     color: var(--friday-ink);
     font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
   }
@@ -89,7 +96,6 @@
     align-items: center;
     justify-content: center;
     padding: var(--pad) 0;
-    background: var(--saturday);
     color: var(--saturday-ink);
   }
   .sleeps {
