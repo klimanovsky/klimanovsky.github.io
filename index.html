@@ -10,18 +10,20 @@
 <meta property="og:url" content="https://shipsonfriday.dev/">
 <meta property="og:title" content="Leonid Klimanovsky">
 <meta property="og:description" content="Ships on Friday. Sleeps on Saturday.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2345cf82' d='M0 0h22v32H0z'/%3E%3Cpath fill='%23172150' d='M22 0h10v32H22z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2345cf82' d='M0 0h22v32H0z'/%3E%3Cpath fill='%23ffa6cf' d='M22 0h10v32H22z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Borel&family=JetBrains+Mono:wght@600&display=swap">
 <style>
   :root {
     --friday: #45cf82;      /* a passing build */
     --friday-ink: #06291a;
-    --saturday: #172150;    /* lights out */
-    --saturday-ink: #b4c1f0;
+    --saturday: #ffa6cf;    /* pajamas */
+    --saturday-ink: #4b0b2c;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
     --pad: clamp(1.25rem, 4vw, 3.5rem);
     --gap: 2.5rem;
+    --saturday-width: clamp(5rem, 22vw, 20rem);
     /* Tallest slogan line that still leaves room for the name, links and gaps:
        three lines at 0.88 line-height = 2.64em. Keeps the page free of scrolling. */
     --fit: calc((100svh - 2 * var(--pad) - 2 * var(--gap) - 6rem) / 2.64);
@@ -29,12 +31,18 @@
 
   * { box-sizing: border-box; margin: 0; }
 
+  /* Both colors belong to the page canvas, so the split always reaches the
+     bottom edge, even if the browser shows more than one viewport height. */
+  html {
+    background: linear-gradient(to left, var(--saturday) var(--saturday-width), var(--friday) 0);
+    overscroll-behavior: none;
+  }
+
   body {
     min-height: 100vh;
     min-height: 100svh;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(5rem, 22vw, 20rem);
-    background: var(--friday);
+    grid-template-columns: minmax(0, 1fr) var(--saturday-width);
     color: var(--friday-ink);
     font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
   }
@@ -48,10 +56,11 @@
   }
 
   h1 {
-    font-size: clamp(1.375rem, 2.6vw, 2.25rem);
-    font-weight: 700;
+    font-family: var(--mono);
+    font-size: clamp(1.375rem, 2.4vw, 2rem);
+    font-weight: 600;
     line-height: 1.15;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
   }
 
   .ships {
@@ -70,7 +79,8 @@
     gap: 0.5rem 2rem;
     padding: 0;
     list-style: none;
-    font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+    font-family: var(--mono);
+    font-size: clamp(1rem, 1.4vw, 1.25rem);
     font-weight: 600;
   }
   a {
@@ -89,16 +99,16 @@
     align-items: center;
     justify-content: center;
     padding: var(--pad) 0;
-    background: var(--saturday);
     color: var(--saturday-ink);
   }
   .sleeps {
     writing-mode: vertical-rl;
     white-space: nowrap;
-    font-size: min(12vw, 9svh);
-    font-weight: 300;
+    font-family: Borel, cursive;
+    font-size: min(10vw, 8svh);
+    font-weight: 400;
     line-height: 1;
-    letter-spacing: -0.015em;
+    transform: translateX(-0.22em);   /* Borel's tall loops sit off-center */
   }
 
   @media (max-width: 600px) { .ships { font-size: min(18.5vw, var(--fit)); } }
