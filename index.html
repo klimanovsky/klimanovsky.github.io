@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leonid Klimanovsky</title>
+<meta name="description" content="Ships on Friday. Sleeps on Saturday.">
+<link rel="canonical" href="https://shipsonfriday.dev/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shipsonfriday.dev/">
+<meta property="og:title" content="Leonid Klimanovsky">
+<meta property="og:description" content="Ships on Friday. Sleeps on Saturday.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2345cf82' d='M0 0h22v32H0z'/%3E%3Cpath fill='%23172150' d='M22 0h10v32H22z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<style>
+  :root {
+    --friday: #45cf82;      /* a passing build */
+    --friday-ink: #06291a;
+    --saturday: #172150;    /* lights out */
+    --saturday-ink: #b4c1f0;
+    --pad: clamp(1.25rem, 4vw, 3.5rem);
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+
+  body {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(5rem, 22vw, 20rem);
+    background: var(--friday);
+    color: var(--friday-ink);
+    font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  .friday {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2.5rem;
+    padding: var(--pad);
+  }
+
+  h1 {
+    font-size: clamp(1.375rem, 2.6vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  .ships {
+    font-size: min(16vw, 27vh);
+    font-weight: 800;
+    font-stretch: 110%;
+    line-height: 0.88;
+    letter-spacing: -0.035em;
+    margin-left: -0.05em;
+  }
+  .ships span { display: block; }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    padding: 0;
+    list-style: none;
+    font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+    font-weight: 600;
+  }
+  a {
+    display: inline-block;
+    padding: 0.375rem 0;
+    color: inherit;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+  }
+  a:hover { text-decoration-thickness: 4px; }
+  a:focus-visible { outline: 3px solid var(--friday-ink); outline-offset: 4px; }
+
+  /* Saturday is lying down. */
+  .saturday {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--pad) 0;
+    background: var(--saturday);
+    color: var(--saturday-ink);
+  }
+  .sleeps {
+    writing-mode: vertical-rl;
+    white-space: nowrap;
+    font-size: min(12vw, 9vh);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.015em;
+  }
+
+  @media (max-width: 600px) { .ships { font-size: 18.5vw; } }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .friday { gap: 1rem; }
+    .ships { font-size: 20vh; }
+  }
+</style>
+</head>
+<body>
+  <main class="friday">
+    <h1>Leonid Klimanovsky</h1>
+    <p class="ships"><span>Ships</span> <span>on</span> <span>Friday.</span></p>
+    <ul>
+      <li><a href="https://github.com/klimanovsky" rel="me">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/klimanovsky/" rel="me">LinkedIn</a></li>
+    </ul>
+  </main>
+  <aside class="saturday">
+    <p class="sleeps">Sleeps on Saturday.</p>
+  </aside>
+</body>
+</html>
