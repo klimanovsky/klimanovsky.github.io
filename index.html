@@ -21,6 +21,10 @@
     --saturday: #172150;    /* lights out */
     --saturday-ink: #b4c1f0;
     --pad: clamp(1.25rem, 4vw, 3.5rem);
+    --gap: 2.5rem;
+    /* Tallest slogan line that still leaves room for the name, links and gaps:
+       three lines at 0.88 line-height = 2.64em. Keeps the page free of scrolling. */
+    --fit: calc((100svh - 2 * var(--pad) - 2 * var(--gap) - 6rem) / 2.64);
   }
 
   * { box-sizing: border-box; margin: 0; }
@@ -39,7 +43,7 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 2.5rem;
+    gap: var(--gap);
     padding: var(--pad);
   }
 
@@ -51,7 +55,7 @@
   }
 
   .ships {
-    font-size: min(16vw, 27vh);
+    font-size: min(16vw, var(--fit));
     font-weight: 800;
     font-stretch: 110%;
     line-height: 0.88;
@@ -91,16 +95,15 @@
   .sleeps {
     writing-mode: vertical-rl;
     white-space: nowrap;
-    font-size: min(12vw, 9vh);
+    font-size: min(12vw, 9svh);
     font-weight: 300;
     line-height: 1;
     letter-spacing: -0.015em;
   }
 
-  @media (max-width: 600px) { .ships { font-size: 18.5vw; } }
+  @media (max-width: 600px) { .ships { font-size: min(18.5vw, var(--fit)); } }
   @media (max-height: 500px) and (orientation: landscape) {
-    .friday { gap: 1rem; }
-    .ships { font-size: 20vh; }
+    :root { --gap: 1rem; }
   }
 </style>
 </head>
@@ -109,8 +112,8 @@
     <h1>Leonid Klimanovsky</h1>
     <p class="ships"><span>Ships</span> <span>on</span> <span>Friday.</span></p>
     <ul>
-      <li><a href="https://github.com/klimanovsky" rel="me">GitHub</a></li>
-      <li><a href="https://www.linkedin.com/in/klimanovsky/" rel="me">LinkedIn</a></li>
+      <li><a href="https://github.com/klimanovsky" target="_blank" rel="me noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/klimanovsky/" target="_blank" rel="me noopener">LinkedIn</a></li>
     </ul>
   </main>
   <aside class="saturday">
